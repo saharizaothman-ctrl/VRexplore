@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Dipertingkat</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Dipertingkat — model kulit v1</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -350,7 +350,13 @@ BINA[1]=()=>{const g=new T.Group(),A=[],W='#ffb627';lampu(g,0xffc0c8,0x400010,1.
        const a=I.pusat('ginjal_ka'),b=I.pusat('ginjal_ki'),pd=I.pusat('pundi'),ua=I.pusat('ureter_ka'),ub=I.pusat('ureter_ki');
        aliran(p,A,[[a.x,a.y,a.z],[ua.x,ua.y,ua.z+.05],[pd.x,pd.y,pd.z]],{warna:'#ffd23f',n:10,saiz:.16,laju:.35});aliran(p,A,[[b.x,b.y,b.z],[ub.x,ub.y,ub.z+.05],[pd.x,pd.y,pd.z]],{warna:'#ffd23f',n:10,saiz:.16,laju:.35});
        lbl(p,'Ginjal',a.x-.5,a.y+.6,a.z+.3,.26,'#ffd1dc');lbl(p,'Pundi kencing',pd.x,pd.y-.55,pd.z+.4,.22);lbl(p,'Ginjal: air kencing',.2,3.5,0,.26,'#ffe08a')});
-     const kl=new T.Group();kl.position.set(2.2,1,0);p.add(kl);kl.add(m(new T.BoxGeometry(1.1,.5,1),L('#e0ac7e')));kl.add(m(new T.BoxGeometry(1.1,.1,1),L('#c98d5f'),0,.3,0));
+     const kl=new T.Group();kl.position.set(2.2,1,0);p.add(kl);// Model skematik kulit: permukaan melengkung, tiga lapisan dan kelenjar peluh.
+     const lapisan=[[-.19,.18,'#e6bd65'],[.04,.28,'#d98c78'],[.26,.09,'#b97759']];
+     lapisan.forEach(([y,h,c])=>{const geo=new T.CylinderGeometry(.57,.57,h,48,4);const mat=L(c);detail(mat,'organic');const mesh=m(geo,mat,0,y,0);mesh.scale.z=.83;kl.add(mesh)});
+     const duct=L('#f5b7aa'),hair=L('#493024');
+     for(let j=0;j<3;j++){const x=-.32+j*.32,z=.12;const pts=[];for(let k=0;k<=48;k++){const a=k/48*Math.PI*6;pts.push([x+Math.cos(a)*.065,-.12+Math.sin(a)*.045,z+(k/48-.5)*.12])}tiub(kl,pts,.018,duct,48);tiub(kl,[[x+.065,-.12,z+.06],[x+.09,.04,z],[x-.025,.17,z],[x,.31,z]],.014,duct,24);
+     const fol=m(new T.SphereGeometry(.045,16,12),L('#a35e4c'),x-.06,.02,-.13);fol.scale.y=2.5;kl.add(fol);tiub(kl,[[x-.06,.02,-.13],[x-.04,.23,-.13],[x+.02,.42,-.13],[x+.08,.57,-.13]],.014,hair,24);}
+     lbl(kl,'Epidermis',.77,.28,0,.12);lbl(kl,'Dermis',.77,.06,0,.12);lbl(kl,'Hipodermis',.77,-.19,0,.12);lbl(kl,'Kelenjar peluh',0,-.38,.48,.13);
      const titis=[];for(let i=0;i<5;i++){const t=m(new T.SphereGeometry(.06,10,8),new T.MeshPhongMaterial({color:'#9fdcff',transparent:true,opacity:.85,shininess:150}),-.4+i*.2,.4,0);kl.add(t);titis.push(t)}
      A.push(t=>titis.forEach((d,i)=>{const f=((t/1500)+i*.2)%1;d.position.y=.36+f*.6;d.scale.setScalar(.5+f*.8)}));lbl(kl,'Kulit: peluh',0,1.3,0,.24)}},
    {n:'Penyahtinjaan',a:0.55,nota:'Penyahtinjaan ialah proses menyingkirkan najis dari badan.|Najis ialah sisa makanan yang tidak dicerna. Ia melalui usus besar dan dikeluarkan melalui dubur.|Makan makanan berserat dan minum air yang cukup membantu penyahtinjaan.',f:(p,A)=>{
