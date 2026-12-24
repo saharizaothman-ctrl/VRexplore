@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Laluan P11</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Dunia SK P12</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -242,8 +242,12 @@ function fotoStesen(sg,n,lama,pn){
 }
 const KELAS_P10=[["Mamalia","Cat","Menyusukan anak; mempunyai rambut atau bulu; bernafas dengan peparu. Contoh: kucing, gajah, paus. Kebanyakan melahirkan anak."],["Reptilia","Crocodile","Kulit kering bersisik; bernafas dengan peparu; kebanyakannya bertelur. Contoh: buaya, ular, penyu."],["Amfibia","Frog","Kulit lembap; katak dewasa bernafas dengan peparu dan kulit. Contoh: katak, salamander."],["Burung","Hornbill","Bulu pelepah, paruh, sayap; bernafas dengan peparu; bertelur. Contoh: enggang, ayam, helang."],["Ikan","Clownfish","Sirip, insang; kebanyakannya bersisik dan bertelur. Contoh: ikan badut, tilapia, ikan emas."],["Invertebrata","Butterfly","Tidak mempunyai tulang belakang. Contoh: rama-rama, siput, cacing, obor-obor."]];
 KELAS_P10.forEach(e=>FOTO_SAINS[e[0]]=e[1]);
+let pilihanSK12=null;
+const SK12=[["1.1 Kemahiran Proses Sains","1.2 Kemahiran Manipulatif"],["2.1 Pernafasan","2.2 Perkumuhan dan Penyahtinjaan","2.3 Gerak Balas"],["3.1 Organ Pernafasan Haiwan","3.2 Haiwan Vertebrata"],["4.1 Gerak Balas Tumbuhan","4.2 Fotosintesis"]];
+const PETA12={"Sistem Pernafasan":0,"Perkumuhan":1,"Penyahtinjaan":1,"Gerak Balas terhadap Rangsangan":2,"Insang":0,"Peparu":0,"Spirakel dan Trakea":0,"Kulit Lembap":0,"Vertebrata dan Invertebrata":1,"Mamalia":1,"Reptilia":1,"Amfibia":1,"Burung":1,"Ikan":1,"Invertebrata":1,"Gerak Balas terhadap Cahaya":0,"Gerak Balas Akar":0,"Gerak Balas terhadap Sentuhan":0,"Fotosintesis":1};
 function stesen(g,A,senarai,warna){
   if(senarai.some(o=>o.n==="Vertebrata dan Invertebrata")){senarai=senarai.concat(KELAS_P10.map((e,i)=>({n:e[0],a:-2.6+i*1.04,r:22,nota:"SK 3.2 • SP 3.2.1–3.2.4|"+e[2]+"|Aktiviti: Nyatakan ciri dan kelaskan haiwan.",f:(p)=>{lbl(p,e[0],0,3.5,0,.45);}})));}
+  if(pilihanSK12!==null&&senarai.some(o=>Object.prototype.hasOwnProperty.call(PETA12,o.n))){senarai=senarai.filter(o=>PETA12[o.n]===pilihanSK12).map((o,i,arr)=>({...o,r:11,a:(i-(arr.length-1)/2)*Math.min(.9,5/arr.length)}));}
   return senarai.map(o=>{const r=o.r||11,sg=new T.Group();sg.position.set(...kutub(o.a,r,0));sg.lookAt(0,0,0);g.add(sg);o.f(sg,A);const visualLama=sg.children.slice();
     // Shared exhibit finish for all ten units.
     const baseMat=new T.MeshStandardMaterial({color:'#263449',roughness:.48,metalness:.15});
@@ -1078,10 +1082,11 @@ function yawKamera(){te.setFromQuaternion(cam.object3D.quaternion,'YXZ');return 
 function pindah(x,z,yaw){kilat('#000000',.95);rig.object3D.position.set(x,0,z);rig.object3D.rotation.y=yaw-yawKamera()}
 let suar=[];
 function buangSuar(){suar.forEach(e=>e.parentNode&&e.parentNode.removeChild(e));suar=[]}
-function keHab(){
+function keHab(){pilihanSK12=null;
   kosong();buangSuar();hud(true);S={mod:'hab'};laluanP11();tukarDunia('hab');pindah(0,0,0);kilat('#000000',0);hab.object3D.visible=true;hab.object3D.position.y=0;kemaskiniHab();
   papanQ('Pilih dunia Sains Tahun 4. Tatap atau ketik mana-mana portal.','rgba(76,201,240,.94)');stat('Pusing kepala untuk melihat semua 10 portal');segar();
 }
+function pilihSK12(i){const sk=SK12[i];if(!sk||i===0){pilihanSK12=null;return mulaUnit(i)}kosong();buangSuar();hud(true);papanQ('Pilih dunia SK',U[i].w+'f0');stat('Tatap atau ketik pilihan');sk.forEach((n,k)=>buatSasaran(n,U[i].w,{jenis:'sk12',u:i,sk:k,dwell:1000},arahKamera()+(k-(sk.length-1)/2)*.55,5,2,0));segar();}
 function mulaUnit(i){
   bunyi.portal();kosong();buangSuar();hud(true);hab.object3D.visible=false;hab.object3D.position.y=-200;
   const u=U[i];tukarDunia(i);pindah(0,0,0);kilat('#ffffff',.9);
@@ -1092,7 +1097,7 @@ function mulaUnit(i){
     sc.appendChild(e);suar.push(e)});
   buatSasaran('Mula kuiz','#ffd23f',{jenis:'kuiz',dwell:1200},.42,2.6,.5,0)._skala=.5;
   buatSasaran('Kembali ke hab','#8892b0',{jenis:'hab',dwell:1500},-.42,2.6,.5,0)._skala=.5;
-  papanQ('Teroka dunia '+u.n+'|Tatap atau ketik tiang cahaya untuk pergi ke stesen.',u.w+'f0');kemasTeroka();
+  papanQ('Teroka dunia '+(pilihanSK12!==null&&SK12[i]?SK12[i][pilihanSK12]:u.n)+'|Tatap atau ketik tiang cahaya untuk pergi ke stesen.',u.w+'f0');kemasTeroka();
   info('Pusing dan cari tiang cahaya. Setiap stesen ada model 3D dan papan nota.|Bila sedia, tembak kristal emas "Mula kuiz".','#ffffff',6000);segar();
 }
 function hud(on){['papanQ','papanStat'].forEach(i=>$(i).object3D.visible=on)}
@@ -1139,7 +1144,8 @@ function tamat(){
 }
 function tembak(e){
   if(!e||!e._o||!e.parentNode)return;const o=e._o;
-  if(S.mod==='hab'){if(o.jenis==='portal')mulaUnit(o.u);return}
+  if(o.jenis==='sk12'){pilihanSK12=o.sk;return mulaUnit(o.u)}
+  if(S.mod==='hab'){if(o.jenis==='portal')pilihSK12(o.u);return}
   if(o.jenis==='hab'){bunyi.portal();return keHab()}
   if(o.jenis==='stesen')return keStesen(o.k);
   if(o.jenis==='kuiz')return mulaKuiz();
@@ -1240,6 +1246,6 @@ $('bGrafik').onclick=()=>{window.KUALITI=window.KUALITI==='tinggi'?'ringan':'tin
 window.__ujian={U,tembak,mulaUnit,keHab,keStesen,mulaKuiz,sasaran:()=>sasaran,S:()=>S,suar:()=>suar};
 }
 </script>
-<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Laluan P11</div>
+<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Dunia SK P12</div>
 </body>
 </html>
