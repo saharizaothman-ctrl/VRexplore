@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Misi P19</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Nota P20</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -211,13 +211,16 @@ function aliran(p,A,pts,o){
   A.push((t,s)=>{st.u=(st.u+s*st.laju)%1;q.visible=st.hidup;for(let i=0;i<n;i++){let u=(i/n+st.u)%1;if(st.arah<0)u=1-u;cv.getPointAt(u,v);arr[i*3]=v.x;arr[i*3+1]=v.y;arr[i*3+2]=v.z}geo.attributes.position.needsUpdate=true});
   return {mat,st};
 }
+const NOTA20={"Laluan cahaya":"Cahaya bergerak lurus dalam medium seragam.|Contoh: pancaran lampu suluh melalui tiga kad berlubang yang sejajar.|Aktiviti: alihkan satu kad. Adakah cahaya masih sampai?","Faktor saiz bayang-bayang":"Saiz bayang-bayang dipengaruhi jarak antara sumber cahaya, objek dan skrin.|Jika objek menghampiri sumber cahaya, bayang-bayang biasanya membesar.|Uji dengan lampu suluh dan objek legap.","Kegunaan pantulan":"Cermin memantulkan cahaya untuk membolehkan kita melihat imej.|Contoh: cermin sisi kenderaan dan periskop.|Fikir: bagaimana dua cermin membantu kita melihat melepasi halangan?","Fenomena pembiasan":"Cahaya berubah arah apabila melalui udara dan air secara menyerong.|Pensel dalam gelas air kelihatan bengkok; dasar kolam kelihatan lebih cetek.|Perhatikan pensel dari sisi gelas.","Bunyi merambat":"Bunyi merambat melalui pepejal, cecair dan gas.|Bunyi tidak merambat dalam vakum.|Contoh: telefon tali menunjukkan getaran merambat melalui tali tegang.","Pantulan bunyi":"Bunyi boleh dipantulkan oleh permukaan keras.|Gema ialah bunyi pantulan yang didengar semula.|Contoh: gema di gua dan penggunaan sonar.","Pencemaran bunyi":"Bunyi terlalu kuat atau mengganggu boleh menjejaskan pendengaran dan tumpuan.|Kurangkan kelantangan dan gunakan pelindung telinga apabila perlu.","Bentuk tenaga":"Tenaga wujud dalam bentuk cahaya, haba, bunyi, elektrik, kimia, kinetik dan keupayaan.|Contoh: bateri menyimpan tenaga kimia; kipas bergerak mempunyai tenaga kinetik.","Perubahan tenaga":"Tenaga boleh berubah daripada satu bentuk kepada bentuk lain.|Lampu: elektrik kepada cahaya dan haba.|Kipas: elektrik kepada kinetik dan bunyi.","Sumber asas bahan":"Bahan boleh diperoleh daripada tumbuhan, haiwan, batuan dan petroleum.|Contoh: kayu daripada pokok, bulu daripada haiwan, logam daripada bijih, plastik daripada petroleum.","Sifat bahan":"Bahan mempunyai sifat berbeza seperti menyerap air, terapung, kenyal, lut sinar dan mengalirkan haba atau elektrik.|Uji bahan dengan kaedah yang sama sebelum membuat perbandingan.","Pemilihan bahan":"Pilih bahan berdasarkan sifat dan kegunaan.|Payung menggunakan bahan kalis air; pemegang periuk menggunakan penebat haba.|Terangkan mengapa kaca sesuai untuk tingkap.","Kesan graviti":"Graviti menyebabkan objek jatuh ke arah Bumi dan membantu mengekalkan objek di permukaan Bumi.|Lepaskan bola dan perhatikan arah gerakannya.","Kesan putaran Bumi":"Putaran Bumi menyebabkan kejadian siang dan malam serta perubahan kedudukan dan panjang bayang-bayang.|Bahagian Bumi yang menghadap Matahari mengalami siang.","Jenis mesin ringkas":"Tujuh jenis mesin ringkas: tuas, takal, roda dan gandar, satah condong, baji, skru dan gear.|Contoh: gunting menggunakan tuas dan baji; tombol pintu menggunakan roda dan gandar.","Mesin kompleks":"Mesin kompleks menggabungkan lebih daripada satu mesin ringkas.|Contoh: basikal menggunakan gear, roda dan gandar serta tuas.|Kenal pasti mesin ringkas pada basikal.","Kedudukan fulkrum dan beban":"Tuas terdiri daripada fulkrum, beban dan daya.|Apabila daya dikenakan lebih jauh dari fulkrum, daya yang diperlukan untuk mengangkat beban boleh berkurang.|Bandingkan kedudukan tangan pada pembuka botol."};
 function papanNota(tajuk,isi,warna){
+ const topik=tajuk.split(' • ').pop();if(NOTA20[topik])isi=NOTA20[topik];
+ isi=isi.replace(/\|/g,'|• ');
   const W=1536,pad=76,f1='800 106px "Baloo 2",system-ui,sans-serif',f2='600 66px "Baloo 2",system-ui,sans-serif',ukur=kanvas(8,8,()=>{}).getContext('2d');
   const bungkus=(t,f,mw)=>{ukur.font=f;const out=[];t.split('|').forEach(par=>{let cur='';par.split(' ').forEach(w=>{const tr=cur?cur+' '+w:w;if(ukur.measureText(tr).width>mw&&cur){out.push(cur);cur=w}else cur=tr});out.push(cur)});return out};
   const a=bungkus(tajuk,f1,W-pad*2),b=bungkus(isi,f2,W-pad*2),H=pad*2+a.length*120+24+b.length*82;
   const c=kanvas(W,H,x=>{x.fillStyle='rgba(8,12,40,.9)';x.beginPath();x.roundRect?x.roundRect(0,0,W,H,48):x.rect(0,0,W,H);x.fill();x.fillStyle=warna||'#ffb627';x.fillRect(0,0,W,14);
     x.textBaseline='top';x.font=f1;x.fillStyle=warna||'#ffb627';a.forEach((l,i)=>x.fillText(l,pad,pad+i*120));x.font=f2;x.fillStyle='#ffffff';b.forEach((l,i)=>x.fillText(l,pad,pad+a.length*120+24+i*82))});
-  const w=3.1,o=new T.Mesh(new T.PlaneGeometry(w,w*H/W),new T.MeshBasicMaterial({map:tex(c),transparent:true,side:T.DoubleSide,fog:false}));o.raycast=no;return o;
+  const w=4.3,o=new T.Mesh(new T.PlaneGeometry(w,w*H/W),new T.MeshBasicMaterial({map:tex(c),transparent:true,side:T.DoubleSide,fog:false}));o.raycast=no;return o;
 }
 /* Bina stesen: model di jejari 11, menghadap pusat; papan nota di sebelah kanan */
 const FOTO_SAINS={
@@ -233,10 +236,10 @@ function fotoStesen(sg,n,lama,pn){
  if(!sg.parent)return;
  const im=tex.image,ratio=im.width/im.height,ww=Math.min(4.4,2.65*ratio),hh=ww/ratio;
  if(T.SRGBColorSpace)tex.colorSpace=T.SRGBColorSpace;else if(T.sRGBEncoding)tex.encoding=T.sRGBEncoding;
- const panel=new T.Group();panel.position.set(0,4.0,0);
+ const panel=new T.Group();panel.position.set(0,Math.max(4.0,1.2+pn.geometry.parameters.height+hh/2),0);
  const back=new T.Mesh(new T.PlaneGeometry(ww+.18,hh+.18),new T.MeshBasicMaterial({color:0x17263c,side:T.DoubleSide}));back.position.z=-.025;panel.add(back);
  const pic=new T.Mesh(new T.PlaneGeometry(ww,hh),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));panel.add(pic);
- sg.add(panel);lama.forEach(x=>x.visible=false);pn.position.set(0,2.55-pn.geometry.parameters.height/2,.16);pn.rotation.y=0;
+ sg.add(panel);lama.forEach(x=>x.visible=false);pn.position.set(0,.65+pn.geometry.parameters.height/2,.16);pn.rotation.y=0;
  },undefined,()=>{});
  }).catch(()=>{});
 }
@@ -1280,6 +1283,6 @@ $('bGrafik').onclick=()=>{window.KUALITI=window.KUALITI==='tinggi'?'ringan':'tin
 window.__ujian={U,tembak,mulaUnit,keHab,keStesen,mulaKuiz,sasaran:()=>sasaran,S:()=>S,suar:()=>suar};
 }
 </script>
-<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Misi P19</div>
+<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Nota P20</div>
 </body>
 </html>
