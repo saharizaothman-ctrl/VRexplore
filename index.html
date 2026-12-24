@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Dipertingkat — model kulit v1</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Premium P2</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -222,7 +222,11 @@ function papanNota(tajuk,isi,warna){
 /* Bina stesen: model di jejari 11, menghadap pusat; papan nota di sebelah kanan */
 function stesen(g,A,senarai,warna){
   return senarai.map(o=>{const r=o.r||11,sg=new T.Group();sg.position.set(...kutub(o.a,r,0));sg.lookAt(0,0,0);g.add(sg);o.f(sg,A);
-    const pn=papanNota(o.n,o.nota,warna);pn.position.set(3.1,2.3,.5);pn.rotation.y=-.75;sg.add(pn);
+    // Shared exhibit finish for all ten units.
+    const baseMat=new T.MeshStandardMaterial({color:'#263449',roughness:.48,metalness:.15});
+    const base=m(new T.CylinderGeometry(3.2,3.35,.16,64),baseMat,0,-.09,0);sg.add(base);
+    const rim=m(new T.TorusGeometry(3.23,.035,8,64),new T.MeshBasicMaterial({color:warna||'#ffffff'}),0,.015,0);rim.rotation.x=-PI/2;sg.add(rim);
+    const pn=papanNota(o.n,o.nota,warna);pn.position.set(3.7,2.65,-.35);pn.rotation.y=-.75;sg.add(pn);
     const cg=m(new T.RingGeometry(3.4,3.55,56),ADD(warna||'#ffffff',.35));cg.rotation.x=-PI/2;cg.position.y=.03;sg.add(cg);
     return {n:o.n,a:o.a,r}});
 }
@@ -351,14 +355,22 @@ BINA[1]=()=>{const g=new T.Group(),A=[],W='#ffb627';lampu(g,0xffc0c8,0x400010,1.
        aliran(p,A,[[a.x,a.y,a.z],[ua.x,ua.y,ua.z+.05],[pd.x,pd.y,pd.z]],{warna:'#ffd23f',n:10,saiz:.16,laju:.35});aliran(p,A,[[b.x,b.y,b.z],[ub.x,ub.y,ub.z+.05],[pd.x,pd.y,pd.z]],{warna:'#ffd23f',n:10,saiz:.16,laju:.35});
        lbl(p,'Ginjal',a.x-.5,a.y+.6,a.z+.3,.26,'#ffd1dc');lbl(p,'Pundi kencing',pd.x,pd.y-.55,pd.z+.4,.22);lbl(p,'Ginjal: air kencing',.2,3.5,0,.26,'#ffe08a')});
      const kl=new T.Group();kl.position.set(2.2,1,0);p.add(kl);// Model skematik kulit: permukaan melengkung, tiga lapisan dan kelenjar peluh.
-     const lapisan=[[-.19,.18,'#e6bd65'],[.04,.28,'#d98c78'],[.26,.09,'#b97759']];
-     lapisan.forEach(([y,h,c])=>{const geo=new T.CylinderGeometry(.57,.57,h,48,4);const mat=L(c);detail(mat,'organic');const mesh=m(geo,mat,0,y,0);mesh.scale.z=.83;kl.add(mesh)});
-     const duct=L('#f5b7aa'),hair=L('#493024');
-     for(let j=0;j<3;j++){const x=-.32+j*.32,z=.12;const pts=[];for(let k=0;k<=48;k++){const a=k/48*Math.PI*6;pts.push([x+Math.cos(a)*.065,-.12+Math.sin(a)*.045,z+(k/48-.5)*.12])}tiub(kl,pts,.018,duct,48);tiub(kl,[[x+.065,-.12,z+.06],[x+.09,.04,z],[x-.025,.17,z],[x,.31,z]],.014,duct,24);
-     const fol=m(new T.SphereGeometry(.045,16,12),L('#a35e4c'),x-.06,.02,-.13);fol.scale.y=2.5;kl.add(fol);tiub(kl,[[x-.06,.02,-.13],[x-.04,.23,-.13],[x+.02,.42,-.13],[x+.08,.57,-.13]],.014,hair,24);}
-     lbl(kl,'Epidermis',.77,.28,0,.12);lbl(kl,'Dermis',.77,.06,0,.12);lbl(kl,'Hipodermis',.77,-.19,0,.12);lbl(kl,'Kelenjar peluh',0,-.38,.48,.13);
-     const titis=[];for(let i=0;i<5;i++){const t=m(new T.SphereGeometry(.06,10,8),new T.MeshPhongMaterial({color:'#9fdcff',transparent:true,opacity:.85,shininess:150}),-.4+i*.2,.4,0);kl.add(t);titis.push(t)}
-     A.push(t=>titis.forEach((d,i)=>{const f=((t/1500)+i*.2)%1;d.position.y=.36+f*.6;d.scale.setScalar(.5+f*.8)}));lbl(kl,'Kulit: peluh',0,1.3,0,.24)}},
+     // Open-front anatomy exhibit, with exposed structures facing the viewer.
+     kl.scale.setScalar(1.45);kl.position.set(2.0,1.25,.7);
+     const colors=['#f5c85e','#e99a91','#c97859'];
+     const shape=new T.Shape();shape.moveTo(-.62,0);shape.quadraticCurveTo(-.74,.02,-.74,.12);shape.lineTo(-.74,.22);shape.quadraticCurveTo(-.74,.32,-.62,.32);shape.lineTo(.62,.32);shape.quadraticCurveTo(.74,.32,.74,.22);shape.lineTo(.74,.12);shape.quadraticCurveTo(.74,0,.62,0);shape.closePath();
+     const geo=new T.ExtrudeGeometry(shape,{depth:.45,bevelEnabled:true,bevelThickness:.045,bevelSize:.045,bevelSegments:4,steps:1,curveSegments:16});
+     [-.36,-.04,.28].forEach((y,i)=>{const mat=new T.MeshStandardMaterial({color:colors[i],roughness:.58});kl.add(m(geo.clone(),mat,0,y,-.48))});
+     const red=L('#c73c59'),blue=L('#467eb9'),hair=L('#493024'),duct=L('#b92c70');
+     for(let i=0;i<7;i++){const x=-.57+i*.19;const fat=m(new T.SphereGeometry(.10,16,12),L('#ffe39b'),x,-.23,.04);fat.scale.set(.85,1,.55);kl.add(fat)}
+     tiub(kl,[[-.67,-.05,.08],[-.3,.04,.09],[0,-.04,.09],[.3,.04,.09],[.67,-.05,.08]],.026,red,32);
+     tiub(kl,[[-.67,-.12,.09],[-.3,-.04,.10],[0,-.12,.10],[.3,-.04,.10],[.67,-.12,.09]],.022,blue,32);
+     for(let j=0;j<3;j++){const x=-.44+j*.44;const pts=[];for(let k=0;k<=64;k++){const a=k/64*Math.PI*7;pts.push([x+Math.cos(a)*.075,.04+Math.sin(a)*.065,.15+k*.0007])}tiub(kl,pts,.019,duct,64);tiub(kl,[[x-.075,.04,.195],[x-.12,.21,.16],[x+.04,.39,.1],[x,.64,-.08]],.018,duct,32);
+     const fol=m(new T.SphereGeometry(.055,20,16),L('#a65c54'),x+.12,.23,.12);fol.scale.y=2.3;kl.add(fol);tiub(kl,[[x+.12,.18,.17],[x+.10,.42,.13],[x+.05,.64,-.08],[x+.14,.87,-.10]],.021,hair,32);
+     const pore=m(new T.TorusGeometry(.025,.009,8,20),duct,x,.65,-.08);pore.rotation.x=-PI/2;kl.add(pore);}
+     lbl(kl,'Epidermis',.98,.48,.1,.15);lbl(kl,'Dermis',.98,.14,.1,.15);lbl(kl,'Hipodermis',.98,-.19,.1,.15);lbl(kl,'Kelenjar peluh',0,-.49,.2,.16);
+     const titis=[];for(let i=0;i<5;i++){const t=m(new T.SphereGeometry(.06,10,8),new T.MeshPhongMaterial({color:'#9fdcff',transparent:true,opacity:.85,shininess:150}),-.44+(i%3)*.44,.68,-.08);kl.add(t);titis.push(t)}
+     A.push(t=>titis.forEach((d,i)=>{const f=((t/1500)+i*.2)%1;d.position.y=.68+f*.45;d.scale.setScalar(.5+f*.8)}));lbl(kl,'Kulit: peluh',0,1.3,0,.24)}},
    {n:'Penyahtinjaan',a:0.55,nota:'Penyahtinjaan ialah proses menyingkirkan najis dari badan.|Najis ialah sisa makanan yang tidak dicerna. Ia melalui usus besar dan dikeluarkan melalui dubur.|Makan makanan berserat dan minum air yang cukup membantu penyahtinjaan.',f:(p,A)=>{
      organ(p,{nama:['esofagus','perut','duodenum','jejunum','ileum','kolon','rektum'],warna:['#d48a7c','#e0937c','#f0a58e','#f2ab95','#eda08a','#c47a5f','#b0664f'],skala:8.5,y:.35},(o,I)=>{
        const k=I.kotak('kolon'),r=I.pusat('rektum'),rk=I.kotak('rektum'),z=k.max.z+.05,pe=I.pusat('perut'),je=I.pusat('jejunum');
@@ -1161,5 +1173,6 @@ $('bGrafik').onclick=()=>{window.KUALITI=window.KUALITI==='tinggi'?'ringan':'tin
 window.__ujian={U,tembak,mulaUnit,keHab,keStesen,mulaKuiz,sasaran:()=>sasaran,S:()=>S,suar:()=>suar};
 }
 </script>
+<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Premium P2</div>
 </body>
 </html>
