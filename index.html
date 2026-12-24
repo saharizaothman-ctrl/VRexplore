@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Premium P3</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Visual P4</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -325,8 +325,8 @@ BINA[0]=()=>{const g=new T.Group(),A=[],W='#ff5c8a';lampu(g,0xdfffff,0x305050,1,
 };
 
 /* ---------- 2 MANUSIA ---------- */
-BINA[1]=()=>{const g=new T.Group(),A=[],W='#ffb627';lampu(g,0xffc0c8,0x400010,1.1,0xffe0e0,.7);
-  g.add(langit([[0,'#3a0012'],[.5,'#8a1430'],[1,'#2a000c']]));
+BINA[1]=()=>{const g=new T.Group(),A=[],W='#ffb627';lampu(g,0xfff7ed,0x7a5362,1.1,0xffffff,.7);
+  g.add(langit([[0,'#182c48'],[.5,'#75465f'],[1,'#d99b93']]));
   const n=110,sel=new T.InstancedMesh(new T.TorusGeometry(.32,.17,8,16),L('#d8203a'),n),d=new T.Object3D(),info=[];sel.raycast=no;
   for(let i=0;i<n;i++)info.push({r:14+R()*14,a:R()*6.283,y:-1+R()*12,sp:(.05+R()*.08)*(R()<.5?1:-1),rx:R()*6,ry:R()*6});g.add(sel);
   A.push((t,s)=>{info.forEach((o,i)=>{o.a+=o.sp*s;d.position.set(Math.sin(o.a)*o.r,o.y+Math.sin(t/1500+i)*.4,-Math.cos(o.a)*o.r);d.rotation.set(o.rx+t/2000,o.ry+t/2500,0);d.updateMatrix();sel.setMatrixAt(i,d.matrix)});sel.instanceMatrix.needsUpdate=true});
@@ -946,11 +946,22 @@ function tukarDunia(k){
   aktifKey=k;siapDunia(aktif.g);
 }
 let aktifKey='hab',pmrem=null,envRT=null;
+// Art direction shared across all ten interactive worlds.
+function kemasanDunia(g){
+ if(g.userData.kemasanP4)return;g.userData.kemasanP4=true;
+ const key=new T.DirectionalLight(0xfff4df,1.05);key.position.set(5,9,7);g.add(key);
+ const fill=new T.DirectionalLight(0xcceaff,.48);fill.position.set(-7,4,3);g.add(fill);
+ const rim=new T.DirectionalLight(0xffffff,.65);rim.position.set(0,6,-8);g.add(rim);
+ g.traverse(o=>{const mt=o.material;if(!mt||!mt.isMeshStandardMaterial)return;
+ if(!mt.transparent){mt.roughness=Math.max(.36,Math.min(.78,mt.roughness));mt.envMapIntensity=.48;}
+ });
+}
 function siapDunia(g){
+  kemasanDunia(g);
   const tinggi=window.KUALITI==='tinggi',r=sc.renderer;let langitM=null;
   g.traverse(o=>{
-    if(o.isLight){if(o.isHemisphereLight&&tinggi)o.intensity*=.65;
-      if(o.isDirectionalLight&&tinggi){o.castShadow=true;o.position.setLength(30);const c=o.shadow.camera;c.left=c.bottom=-17;c.right=c.top=17;c.near=1;c.far=70;o.shadow.mapSize.set(1536,1536);o.shadow.bias=-.0006;o.shadow.normalBias=.02;o.shadow.radius=3}}
+    if(o.isLight){if(o.isHemisphereLight&&tinggi)o.intensity*=.85;
+      if(o.isDirectionalLight&&tinggi&&o.intensity<1){o.castShadow=true;o.position.setLength(30);const c=o.shadow.camera;c.left=c.bottom=-17;c.right=c.top=17;c.near=1;c.far=70;o.shadow.mapSize.set(1536,1536);o.shadow.bias=-.0006;o.shadow.normalBias=.02;o.shadow.radius=3}}
     const mt=o.material;if(!mt)return;
     if(mt.isMeshBasicMaterial||mt.isPointsMaterial||mt.isSpriteMaterial||mt.isLineBasicMaterial){mt.toneMapped=false;if(o.geometry&&o.geometry.parameters&&o.geometry.parameters.radius===85)langitM=o}
     else if(tinggi&&o.isMesh){const lut=mt.transparent&&mt.opacity<.95;o.receiveShadow=true;o.castShadow=!lut&&!(o.geometry.type==='CircleGeometry'&&o.geometry.parameters.radius>9)}
@@ -1190,6 +1201,6 @@ $('bGrafik').onclick=()=>{window.KUALITI=window.KUALITI==='tinggi'?'ringan':'tin
 window.__ujian={U,tembak,mulaUnit,keHab,keStesen,mulaKuiz,sasaran:()=>sasaran,S:()=>S,suar:()=>suar};
 }
 </script>
-<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Premium P3</div>
+<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Visual P4</div>
 </body>
 </html>
