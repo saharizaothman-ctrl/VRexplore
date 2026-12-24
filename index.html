@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Kurikulum P8</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Jelajah P9</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -267,6 +267,20 @@ const surfaceCache=new Map();
 function surface(kind){if(surfaceCache.has(kind))return surfaceCache.get(kind);const c=kanvas(256,256,(ctx,w,h)=>{const im=ctx.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let n=Math.random()*24-12,v=190+n;if(kind==='wood')v+=30*Math.sin(x*.16+3*Math.sin(y*.025))+13*Math.sin(x*.7+y*.02);if(kind==='metal')v+=15*Math.sin(y*2.4);if(kind==='leaf')v+=22*Math.sin(x*.12+y*.16)+12*Math.sin(x*.4-y*.3);if(kind==='stone')v+=25*Math.sin(x*.07)*Math.sin(y*.09);if(kind==='scale')v+=24*Math.cos(x*.24+Math.sin(y*.24)*2)*Math.cos(y*.24);let i=(y*w+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=Math.max(0,Math.min(255,v));im.data[i+3]=255;}ctx.putImageData(im,0,0)});const t=tex(c);t.userData.kongsi=true;surfaceCache.set(kind,t);return t;}
 function detail(mat,kind){if(window.KUALITI!=='tinggi'||!mat.isMeshStandardMaterial||mat.map||mat.transparent||mat.emissiveIntensity>0&&mat.emissive&&mat.emissive.getHex()!==0)return;mat.map=surface(kind);mat.bumpMap=mat.map;mat.bumpScale=kind==='wood'?.035:kind==='stone'?.045:.012;mat.roughness=kind==='metal'?.32:kind==='leaf'?.72:.82;mat.metalness=kind==='metal'?.65:0;}
 function surfaceWorld(g,k){g.traverse(o=>{if(!o.isMesh||!o.geometry.attributes.uv)return;const mt=o.material;if(!mt||!mt.color||Array.isArray(mt))return;const c=mt.color,gray=Math.max(c.r,c.g,c.b)-Math.min(c.r,c.g,c.b)<.075;let kind=gray?(k===9?'metal':'stone'):c.g>c.r*1.15&&c.g>c.b*1.2?'leaf':c.r>c.g*1.25&&c.g>c.b*1.15?'wood':'stone';if(k===1||k===4||k===8)return;detail(mt,kind);});}
+
+function panoramaP9(g,k){
+ const files={0:'royal_esplanade',1:'studio_small_03',2:'forest',3:'garden',4:'studio_small_03',5:'music_hall_01',6:'sunset',7:'industrial_sunset_02',9:'workshop'};
+ const name=files[k];if(!name)return;
+ let sky=null;g.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.parameters&&o.geometry.parameters.radius===85)sky=o;});
+ if(!sky)return;
+ fetch('https://api.polyhaven.com/files/'+name).then(r=>{if(!r.ok)throw Error('panorama');return r.json()}).then(j=>{
+ const jpg=j.tonemapped&&j.tonemapped['2k'];const src=jpg&&(jpg.jpg||jpg.png);if(!src||!src.url)return;
+ new T.TextureLoader().setCrossOrigin('anonymous').load(src.url,t=>{
+ if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace;else if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;
+ sky.material.map=t;sky.material.color.set(0xffffff);sky.material.needsUpdate=true;
+ },undefined,()=>{});
+ }).catch(()=>{});
+}
 
 const BINA={};
 /* ---------- HAB ---------- */
@@ -828,7 +842,7 @@ BINA[9]=()=>{const g=new T.Group(),A=[],W='#ff6b6b';lampu(g,0xffd8a8,0x201008,1,
   ],W);
   return {g,up:(t,s)=>A.forEach(f=>f(t,s)),fog:['#3a210c',22,60],cincin:W,stesen:st};
 };
-for(const key of Object.keys(BINA)){const original=BINA[key];BINA[key]=()=>{const world=original();surfaceWorld(world.g,Number(key));return world;};}
+for(const key of Object.keys(BINA)){const original=BINA[key];BINA[key]=()=>{const world=original();surfaceWorld(world.g,Number(key));panoramaP9(world.g,Number(key));return world;};}
 window.BINA=BINA;
 }
 </script>
@@ -1221,6 +1235,6 @@ $('bGrafik').onclick=()=>{window.KUALITI=window.KUALITI==='tinggi'?'ringan':'tin
 window.__ujian={U,tembak,mulaUnit,keHab,keStesen,mulaKuiz,sasaran:()=>sasaran,S:()=>S,suar:()=>suar};
 }
 </script>
-<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Kurikulum P8</div>
+<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Jelajah P9</div>
 </body>
 </html>
