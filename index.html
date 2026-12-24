@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Jelajah P9</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Jelajah P10</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -240,7 +240,10 @@ function fotoStesen(sg,n,lama,pn){
  },undefined,()=>{});
  }).catch(()=>{});
 }
+const KELAS_P10=[["Mamalia","Cat","Menyusukan anak; mempunyai rambut atau bulu; bernafas dengan peparu. Contoh: kucing, gajah, paus. Kebanyakan melahirkan anak."],["Reptilia","Crocodile","Kulit kering bersisik; bernafas dengan peparu; kebanyakannya bertelur. Contoh: buaya, ular, penyu."],["Amfibia","Frog","Kulit lembap; katak dewasa bernafas dengan peparu dan kulit. Contoh: katak, salamander."],["Burung","Hornbill","Bulu pelepah, paruh, sayap; bernafas dengan peparu; bertelur. Contoh: enggang, ayam, helang."],["Ikan","Clownfish","Sirip, insang; kebanyakannya bersisik dan bertelur. Contoh: ikan badut, tilapia, ikan emas."],["Invertebrata","Butterfly","Tidak mempunyai tulang belakang. Contoh: rama-rama, siput, cacing, obor-obor."]];
+KELAS_P10.forEach(e=>FOTO_SAINS[e[0]]=e[1]);
 function stesen(g,A,senarai,warna){
+  if(senarai.some(o=>o.n==="Vertebrata dan Invertebrata")){senarai=senarai.concat(KELAS_P10.map((e,i)=>({n:e[0],a:-2.6+i*1.04,r:22,nota:"SK 3.2 • SP 3.2.1–3.2.4|"+e[2]+"|Aktiviti: Nyatakan ciri dan kelaskan haiwan.",f:(p)=>{lbl(p,e[0],0,3.5,0,.45);}})));}
   return senarai.map(o=>{const r=o.r||11,sg=new T.Group();sg.position.set(...kutub(o.a,r,0));sg.lookAt(0,0,0);g.add(sg);o.f(sg,A);const visualLama=sg.children.slice();
     // Shared exhibit finish for all ten units.
     const baseMat=new T.MeshStandardMaterial({color:'#263449',roughness:.48,metalness:.15});
@@ -1235,6 +1238,6 @@ $('bGrafik').onclick=()=>{window.KUALITI=window.KUALITI==='tinggi'?'ringan':'tin
 window.__ujian={U,tembak,mulaUnit,keHab,keStesen,mulaKuiz,sasaran:()=>sasaran,S:()=>S,suar:()=>suar};
 }
 </script>
-<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Jelajah P9</div>
+<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Jelajah P10</div>
 </body>
 </html>
