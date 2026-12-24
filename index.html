@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Visual P4</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Foto P6</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -220,8 +220,26 @@ function papanNota(tajuk,isi,warna){
   const w=3.1,o=new T.Mesh(new T.PlaneGeometry(w,w*H/W),new T.MeshBasicMaterial({map:tex(c),transparent:true,side:T.DoubleSide,fog:false}));o.raycast=no;return o;
 }
 /* Bina stesen: model di jejari 11, menghadap pusat; papan nota di sebelah kanan */
+const FOTO_SAINS={
+'Memerhati dan Mengukur':'Measuring instrument','Mengelas':'Biological classification','Meramal dan Membuat Inferens':'Weather forecasting','Mengeksperimen dan Pemboleh Ubah':'Laboratory','Berkomunikasi dan Mentafsir Data':'Bar chart','Sistem Pernafasan':'Respiratory system','Perkumuhan':'Urinary system','Penyahtinjaan':'Human digestive system','Gerak Balas terhadap Rangsangan':'Human eye','Insang':'Gill','Peparu':'Lung','Spirakel dan Trakea':'Grasshopper','Kulit Lembap':'Earthworm','Vertebrata dan Invertebrata':'Vertebrate','Gerak Balas terhadap Cahaya':'Phototropism','Gerak Balas Akar':'Gravitropism','Gerak Balas terhadap Sentuhan':'Mimosa pudica','Fotosintesis':'Photosynthesis','Cahaya Bergerak Lurus':'Light beam','Bayang-bayang':'Shadow','Pantulan Cahaya':'Reflection (physics)','Pembiasan Cahaya':'Refraction','Bunyi dan Getaran':'Tuning fork','Bunyi Merambat':'Sound','Pantulan Bunyi (Gema)':'Echo','Penyerapan Bunyi':'Acoustic foam','Sumber Tenaga':'Solar energy','Bentuk Tenaga':'Energy','Perubahan Bentuk Tenaga':'Hydroelectricity','Boleh Baharu atau Tidak':'Wind turbine','Sumber Asas Bahan':'Natural rubber','Lut Sinar, Lut Cahaya, Legap':'Transparency and translucency','Konduktor dan Penebat':'Electrical cable','Terapung, Menyerap dan Kenyal':'Sponge','Pengaratan':'Rust','Putaran Bumi: Siang dan Malam':'Earth','Peredaran Bumi':'Earth orbit','Graviti Bumi':'Gravity','Bumi dan Bulan':'Moon','Tuas':'Lever','Takal':'Pulley','Roda dan Gandar':'Wheel and axle','Satah Condong':'Inclined plane','Baji dan Skru':'Screw','Gear dan Mesin Kompleks':'Gear'};
+function fotoStesen(sg,n,lama){
+ const topik=FOTO_SAINS[n];if(!topik)return;
+ const url='https://en.wikipedia.org/w/api.php?origin=*&action=query&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1000&titles='+encodeURIComponent(topik);
+ fetch(url).then(r=>{if(!r.ok)throw Error('image lookup');return r.json()}).then(j=>{
+ const page=Object.values(j.query.pages)[0],src=page.thumbnail&&page.thumbnail.source;if(!src)return;
+ new T.TextureLoader().setCrossOrigin('anonymous').load(src,tex=>{
+ if(!sg.parent)return;
+ const im=tex.image,ratio=im.width/im.height,ww=Math.min(6.1,4.2*ratio),hh=ww/ratio;
+ if(T.SRGBColorSpace)tex.colorSpace=T.SRGBColorSpace;else if(T.sRGBEncoding)tex.encoding=T.sRGBEncoding;
+ const panel=new T.Group();panel.position.set(0,2.65,0);
+ const back=new T.Mesh(new T.PlaneGeometry(ww+.18,hh+.18),new T.MeshBasicMaterial({color:0x17263c,side:T.DoubleSide}));back.position.z=-.025;panel.add(back);
+ const pic=new T.Mesh(new T.PlaneGeometry(ww,hh),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));panel.add(pic);
+ sg.add(panel);lama.forEach(x=>x.visible=false);
+ },undefined,()=>{});
+ }).catch(()=>{});
+}
 function stesen(g,A,senarai,warna){
-  return senarai.map(o=>{const r=o.r||11,sg=new T.Group();sg.position.set(...kutub(o.a,r,0));sg.lookAt(0,0,0);g.add(sg);o.f(sg,A);
+  return senarai.map(o=>{const r=o.r||11,sg=new T.Group();sg.position.set(...kutub(o.a,r,0));sg.lookAt(0,0,0);g.add(sg);o.f(sg,A);const visualLama=sg.children.slice();fotoStesen(sg,o.n,visualLama);
     // Shared exhibit finish for all ten units.
     const baseMat=new T.MeshStandardMaterial({color:'#263449',roughness:.48,metalness:.15});
     const base=m(new T.CylinderGeometry(3.2,3.35,.16,64),baseMat,0,-.09,0);sg.add(base);
@@ -1201,6 +1219,6 @@ $('bGrafik').onclick=()=>{window.KUALITI=window.KUALITI==='tinggi'?'ringan':'tin
 window.__ujian={U,tembak,mulaUnit,keHab,keStesen,mulaKuiz,sasaran:()=>sasaran,S:()=>S,suar:()=>suar};
 }
 </script>
-<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Visual P4</div>
+<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Foto P6</div>
 </body>
 </html>
