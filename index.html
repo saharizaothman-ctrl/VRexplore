@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Visual P4</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Ilustrasi P5</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -220,8 +220,18 @@ function papanNota(tajuk,isi,warna){
   const w=3.1,o=new T.Mesh(new T.PlaneGeometry(w,w*H/W),new T.MeshBasicMaterial({map:tex(c),transparent:true,side:T.DoubleSide,fog:false}));o.raycast=no;return o;
 }
 /* Bina stesen: model di jejari 11, menghadap pusat; papan nota di sebelah kanan */
+// Illustrated teaching exhibits: vector artwork rendered inside the VR scene.
+function ilustrasiP5(p,jenis,x,y,z,w,h){
+ const svg={
+ kulit:'<path fill="#f8c49c" d="M20 65 Q65 48 110 65 T200 65 T300 65 L300 105 L20 105Z"/><path fill="#e99487" d="M20 105H300V220H20Z"/><path fill="#f4cf75" d="M20 220H300V275H20Z"/>'+Array.from({length:9},(_,i)=>'<ellipse cx="'+(35+i*31)+'" cy="247" rx="17" ry="22" fill="#ffe9a0" stroke="#d5a34d"/>').join('')+'<path d="M35 195 Q90 165 145 195 T290 195" stroke="#c64458" stroke-width="8" fill="none"/><path d="M35 210 Q90 185 145 210 T290 210" stroke="#4c85bb" stroke-width="6" fill="none"/>'+[75,160,245].map(a=>'<path d="M'+a+' 65 q-12 35 0 60 t0 45 q-30 20 0 35 q30 -20 0 -35 q-25 0 -10 25 q25 15 20 -10" stroke="#a92c77" stroke-width="5" fill="none"/><path d="M'+(a+25)+' 160 Q'+(a+5)+' 90 '+(a+35)+' 20" stroke="#503325" stroke-width="6" fill="none"/>').join(''),
+ ikan:'<path d="M230 150 Q275 90 305 75 L290 150 305 225 Q265 205 230 150" fill="#e88b32"/><path d="M110 90 Q155 30 205 95 L180 115" fill="#e88b32"/><path d="M35 150 Q100 35 230 115 Q270 150 230 185 Q100 265 35 150Z" fill="url(#g)" stroke="#9d5428" stroke-width="3"/><path d="M105 100 Q140 150 105 200" fill="none" stroke="#a45237" stroke-width="5"/><path d="M140 155 Q185 155 165 210Z" fill="#d87937"/><circle cx="78" cy="132" r="13" fill="#fff"/><circle cx="75" cy="132" r="7" fill="#182433"/><path d="M35 151L60 155" stroke="#713c25" stroke-width="3"/>'+Array.from({length:5},(_,i)=>Array.from({length:3},(_,j)=>'<path d="M'+(130+i*18)+' '+(115+j*23)+' q15 10 0 20" stroke="#b87536" fill="none" opacity=".55"/>').join('')).join(''),
+ muka:'<path d="M70 290 Q75 230 135 220 L135 195H185V220Q245 230 250 290" fill="#328ca8"/><ellipse cx="160" cy="125" rx="83" ry="102" fill="#e5ac87"/><ellipse cx="76" cy="135" rx="14" ry="24" fill="#d99a78"/><ellipse cx="244" cy="135" rx="14" ry="24" fill="#d99a78"/><path d="M78 110 Q52 10 160 12 Q260 12 242 115 Q210 80 205 54 Q145 100 78 110" fill="#392a25"/>'+[125,195].map(a=>'<ellipse cx="'+a+'" cy="120" rx="20" ry="12" fill="white"/><circle cx="'+a+'" cy="120" r="8" fill="#513b2b"/><circle cx="'+(a-2)+'" cy="117" r="3" fill="white"/>').join('')+'<path d="M160 126L149 158Q160 166 172 158" fill="none" stroke="#b77960" stroke-width="4"/><path d="M133 181 Q160 196 187 181 Q160 213 133 181" fill="#a34f50"/>'
+ }[jenis];if(!svg)return;
+ const img=new Image();img.onload=()=>{const tx=new T.Texture(img);tx.needsUpdate=true;const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false}));q.position.set(x,y,z);q.raycast=no;p.add(q)};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="600" viewBox="0 0 320 300"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#e78b36"/><stop offset=".55" stop-color="#ffc96b"/><stop offset="1" stop-color="#f7e4ae"/></linearGradient></defs>'+svg+'</svg>');
+}
 function stesen(g,A,senarai,warna){
-  return senarai.map(o=>{const r=o.r||11,sg=new T.Group();sg.position.set(...kutub(o.a,r,0));sg.lookAt(0,0,0);g.add(sg);o.f(sg,A);
+  return senarai.map(o=>{const r=o.r||11,sg=new T.Group();sg.position.set(...kutub(o.a,r,0));sg.lookAt(0,0,0);g.add(sg);o.f(sg,A);if(o.n==='Insang'){ilustrasiP5(sg,'ikan',0,4.4,.8,3.2,2.5);}
     // Shared exhibit finish for all ten units.
     const baseMat=new T.MeshStandardMaterial({color:'#263449',roughness:.48,metalness:.15});
     const base=m(new T.CylinderGeometry(3.2,3.35,.16,64),baseMat,0,-.09,0);sg.add(base);
@@ -370,7 +380,7 @@ BINA[1]=()=>{const g=new T.Group(),A=[],W='#ffb627';lampu(g,0xfff7ed,0x7a5362,1.
      const pore=m(new T.TorusGeometry(.025,.009,8,20),duct,x,.65,-.08);pore.rotation.x=-PI/2;kl.add(pore);}
      lbl(kl,'Epidermis',.98,.48,.1,.15);lbl(kl,'Dermis',.98,.14,.1,.15);lbl(kl,'Hipodermis',.98,-.19,.1,.15);lbl(kl,'Kelenjar peluh',0,-.49,.2,.16);
      const titis=[];for(let i=0;i<5;i++){const t=m(new T.SphereGeometry(.06,10,8),new T.MeshPhongMaterial({color:'#9fdcff',transparent:true,opacity:.85,shininess:150}),-.44+(i%3)*.44,.68,-.08);kl.add(t);titis.push(t)}
-     A.push(t=>titis.forEach((d,i)=>{const f=((t/1500)+i*.2)%1;d.position.y=.68+f*.45;d.scale.setScalar(.5+f*.8)}));lbl(kl,'Kulit: peluh',0,1.3,0,.24)}},
+     kl.visible=false;ilustrasiP5(p,'kulit',2.0,2.05,1.1,2.3,2.15);lbl(p,'Kulit: peluh',2,3.25,1.1,.24); A.push(t=>titis.forEach((d,i)=>{const f=((t/1500)+i*.2)%1;d.position.y=.68+f*.45;d.scale.setScalar(.5+f*.8)}));lbl(kl,'Kulit: peluh',0,1.3,0,.24)}},
    {n:'Penyahtinjaan',a:0.55,nota:'Penyahtinjaan ialah proses menyingkirkan najis dari badan.|Najis ialah sisa makanan yang tidak dicerna. Ia melalui usus besar dan dikeluarkan melalui dubur.|Makan makanan berserat dan minum air yang cukup membantu penyahtinjaan.',f:(p,A)=>{
      organ(p,{nama:['esofagus','perut','duodenum','jejunum','ileum','kolon','rektum'],warna:['#d48a7c','#e0937c','#f0a58e','#f2ab95','#eda08a','#c47a5f','#b0664f'],skala:8.5,y:.35},(o,I)=>{
        const k=I.kotak('kolon'),r=I.pusat('rektum'),rk=I.kotak('rektum'),z=k.max.z+.05,pe=I.pusat('perut'),je=I.pusat('jejunum');
@@ -395,7 +405,7 @@ BINA[1]=()=>{const g=new T.Group(),A=[],W='#ffb627';lampu(g,0xfff7ed,0x7a5362,1.
      oval(kp,0,-.11,.57,.09,.20,.13,skin);oval(kp,0,-.24,.65,.14,.09,.13,skin);
      oval(kp,0,-.43,.53,.19,.065,.06,L('#9c4c50'));oval(kp,0,-.45,.575,.12,.033,.025,L('#ed8b91'));
      lbl(kp,'Mata',-.98,.19,.5,.17);lbl(kp,'Telinga',.99,.06,.3,.17);lbl(kp,'Hidung',.93,-.28,.5,.17);lbl(kp,'Lidah',.85,-.63,.5,.17);
-     const ck=new T.Group();ck.position.set(1.4,1.05,.3);p.add(ck);meja(p,1.4,1,1);
+     kp.visible=false;ilustrasiP5(p,'muka',-.85,2.25,.8,2.3,2.15);lbl(p,'Organ deria',-.85,3.5,.8,.25); const ck=new T.Group();ck.position.set(1.4,1.05,.3);p.add(ck);meja(p,1.4,1,1);
      const metal=new T.MeshStandardMaterial({color:'#76b9bb',metalness:.45,roughness:.26});
      oval(ck,0,.29,0,.36,.32,.33,metal);ck.add(m(new T.CylinderGeometry(.20,.25,.07,32),metal,0,.59,0));oval(ck,0,.67,0,.08,.05,.08,dark);
      const handle=m(new T.TorusGeometry(.25,.045,12,32),dark,-.27,.34,0);ck.add(handle);
@@ -1201,6 +1211,6 @@ $('bGrafik').onclick=()=>{window.KUALITI=window.KUALITI==='tinggi'?'ringan':'tin
 window.__ujian={U,tembak,mulaUnit,keHab,keStesen,mulaKuiz,sasaran:()=>sasaran,S:()=>S,suar:()=>suar};
 }
 </script>
-<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Visual P4</div>
+<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Ilustrasi P5</div>
 </body>
 </html>
