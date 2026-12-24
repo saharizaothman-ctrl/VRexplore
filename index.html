@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Premium P2</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Premium P3</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -379,14 +379,31 @@ BINA[1]=()=>{const g=new T.Group(),A=[],W='#ffb627';lampu(g,0xffc0c8,0x400010,1.
        A.push(t=>cv.getPointAt((t/7000)%1,nj.position));
        lbl(p,'Perut',pe.x+.8,pe.y+.4,pe.z+.4,.24);lbl(p,'Usus kecil',je.x,je.y,k.max.z+.4,.24,'#ffe08a');lbl(p,'Usus besar (najis bergerak)',k.min.x-.9,k.max.y-.3,z+.3,.24,'#ffd1dc');lbl(p,'Dubur',r.x+.6,rk.min.y,r.z+.3,.22)})}},
    {n:'Gerak Balas terhadap Rangsangan',a:1.55,nota:'Manusia bergerak balas terhadap rangsangan menggunakan organ deria.|Mata untuk melihat, telinga untuk mendengar, hidung untuk menghidu, lidah untuk merasa dan kulit untuk menyentuh.|Contohnya, tangan ditarik dengan segera apabila tersentuh cerek panas.',f:(p,A)=>{
-     const kp=new T.Group();kp.position.set(-.6,2.6,0);p.add(kp);kp.add(m(new T.SphereGeometry(.9,24,18),kulit));kp.children[0].scale.set(.9,1.05,.95);
-     const otak=m(new T.SphereGeometry(.7,20,14,0,6.283,0,1.4),new T.MeshLambertMaterial({color:'#ff9fc0',emissive:'#ff4f8b',emissiveIntensity:.2,transparent:true,opacity:.85}),0,.25,-.05);kp.add(otak);
-     [-1,1].forEach(k=>{kp.add(m(new T.SphereGeometry(.13,12,10),B('#ffffff'),k*.3,.1,.78));kp.add(m(new T.SphereGeometry(.07,10,8),B('#3a2a1a'),k*.3,.1,.88));const tl=m(new T.SphereGeometry(.18,12,10),kulit,k*.85,0,0);tl.scale.set(.5,1,.7);kp.add(tl)});
-     const hd=m(new T.ConeGeometry(.1,.3,10),kulit,0,-.12,.9);hd.rotation.x=PI/2;kp.add(hd);const ld=m(new T.SphereGeometry(.12,12,8),L('#ff5c7a'),0,-.45,.8);ld.scale.set(1.3,.4,1);kp.add(ld);
-     lbl(kp,'Otak',0,1.35,0,.26,'#ffd1dc');lbl(kp,'Mata',-.9,.35,.8,.2);lbl(kp,'Telinga',1.3,.1,0,.2);lbl(kp,'Hidung',.65,-.15,.9,.2);lbl(kp,'Lidah',.6,-.5,.8,.2);
-     const ck=new T.Group();ck.position.set(1.4,1.05,.3);p.add(ck);meja(p,1.4,1,1);ck.add(m(new T.SphereGeometry(.32,16,12),P('#c0c6cc'),0,.25,0));const mc=m(new T.CylinderGeometry(.04,.07,.45,8),P('#c0c6cc'),.35,.35,0);mc.rotation.z=-1;ck.add(mc);
-     const wap=aliran(ck,A,[[.55,.55,0],[.6,1,0],[.5,1.5,0]],{warna:'#ffffff',n:10,saiz:.25,laju:.3});lbl(ck,'Cerek panas',0,-.25,.5,.2);
-     const tg=new T.Group();p.add(tg);tg.add(m(new T.BoxGeometry(.35,.12,.45),kulit));tg.add(m(new T.CapsuleGeometry(.1,.8,4,8),kulit,-.6,.05,0));tg.children[1].rotation.z=PI/2;lbl(tg,'Kulit (sentuhan)',0,.35,.2,.2);
+     const kp=new T.Group();kp.position.set(-.85,2.7,.1);p.add(kp);
+     const skin=new T.MeshStandardMaterial({color:'#dba17f',roughness:.72}),dark=L('#39251e'),shirt=L('#297c9c');
+     function oval(parent,x,y,z,rx,ry,rz,mat){const q=m(new T.SphereGeometry(1,32,24),mat,x,y,z);q.scale.set(rx,ry,rz);parent.add(q);return q}
+     oval(kp,0,-.06,0,.68,.85,.62,skin);oval(kp,0,-.43,.12,.51,.48,.49,skin);
+     oval(kp,0,-.91,-.04,.25,.39,.25,skin);oval(kp,0,-1.42,-.08,.83,.49,.39,shirt);
+     const cap=m(new T.SphereGeometry(.72,40,24,0,Math.PI*2,0,1.45),dark,0,.12,-.08);cap.scale.set(1,1.03,.91);kp.add(cap);
+     const otak=new T.Group();otak.position.set(-1.28,.68,.12);kp.add(otak);
+     const brainMat=new T.MeshStandardMaterial({color:'#e7a0b6',roughness:.68,emissive:'#b33b65',emissiveIntensity:.2});otak.material=brainMat;
+     for(let j=0;j<12;j++){const a=j*Math.PI*2/12;oval(otak,Math.cos(a)*.22,Math.sin(a)*.16,0,.18,.16,.23,brainMat)}
+     oval(otak,0,0,0,.32,.25,.24,brainMat);lbl(otak,'Otak',0,.43,0,.19);
+     [-1,1].forEach(k=>{oval(kp,k*.65,-.06,0,.14,.24,.12,skin);oval(kp,k*.70,-.06,.08,.065,.14,.045,L('#b97161'));
+     oval(kp,k*.25,.08,.52,.17,.105,.105,L('#fff7ed'));oval(kp,k*.25,.08,.61,.075,.077,.035,L('#69432b'));oval(kp,k*.25,.08,.64,.041,.045,.016,dark);oval(kp,k*.25-.022,.11,.653,.018,.018,.009,B('#ffffff'));
+     tiub(kp,[[k*.10,.25,.54],[k*.24,.29,.56],[k*.39,.25,.48]],.026,dark,16);});
+     oval(kp,0,-.11,.57,.09,.20,.13,skin);oval(kp,0,-.24,.65,.14,.09,.13,skin);
+     oval(kp,0,-.43,.53,.19,.065,.06,L('#9c4c50'));oval(kp,0,-.45,.575,.12,.033,.025,L('#ed8b91'));
+     lbl(kp,'Mata',-.98,.19,.5,.17);lbl(kp,'Telinga',.99,.06,.3,.17);lbl(kp,'Hidung',.93,-.28,.5,.17);lbl(kp,'Lidah',.85,-.63,.5,.17);
+     const ck=new T.Group();ck.position.set(1.4,1.05,.3);p.add(ck);meja(p,1.4,1,1);
+     const metal=new T.MeshStandardMaterial({color:'#76b9bb',metalness:.45,roughness:.26});
+     oval(ck,0,.29,0,.36,.32,.33,metal);ck.add(m(new T.CylinderGeometry(.20,.25,.07,32),metal,0,.59,0));oval(ck,0,.67,0,.08,.05,.08,dark);
+     const handle=m(new T.TorusGeometry(.25,.045,12,32),dark,-.27,.34,0);ck.add(handle);
+     tiub(ck,[[.24,.22,0],[.43,.33,0],[.48,.56,0]],.07,metal,24);
+     aliran(ck,A,[[.48,.56,0],[.6,1,0],[.5,1.5,0]],{warna:'#ffffff',n:10,saiz:.25,laju:.3});lbl(ck,'Cerek panas',0,-.25,.5,.2);
+     const tg=new T.Group();p.add(tg);oval(tg,-.48,0,0,.48,.115,.12,skin);oval(tg,-.04,0,0,.20,.09,.14,skin);
+     for(let j=0;j<4;j++){const f=m(new T.CapsuleGeometry(.034,.15+(j===1?.04:0),6,12),skin,.17,0,-.105+j*.065);f.rotation.z=-PI/2;tg.add(f)}
+     const thumb=m(new T.CapsuleGeometry(.045,.12,6,12),skin,-.01,.015,.15);thumb.rotation.z=-1;tg.add(thumb);lbl(tg,'Kulit (sentuhan)',0,.35,.2,.18);
      const saraf=aliran(p,A,[[1.1,1.4,.3],[.5,1.8,.3],[-.2,2.6,.2],[-.6,2.9,0]],{warna:'#ffe066',n:6,saiz:.3,laju:.8});
      A.push(t=>{const f=(t/3500)%1,tarik=f>.35&&f<.7;tg.position.set(tarik?.6:1.15,1.45,.3);saraf.st.hidup=f>.25&&f<.45;otak.material.emissiveIntensity=saraf.st.hidup?.7:.2})}}
   ],W);
@@ -1173,6 +1190,6 @@ $('bGrafik').onclick=()=>{window.KUALITI=window.KUALITI==='tinggi'?'ringan':'tin
 window.__ujian={U,tembak,mulaUnit,keHab,keStesen,mulaKuiz,sasaran:()=>sasaran,S:()=>S,suar:()=>suar};
 }
 </script>
-<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Premium P2</div>
+<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Premium P3</div>
 </body>
 </html>
