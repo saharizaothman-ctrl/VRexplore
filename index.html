@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Jelajah P10</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Laluan P11</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -130,7 +130,7 @@ body.vr #keluar{display:block}
   <p class="kecil">Peta Bumi: Natural Earth (domain awam). Model organ manusia: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan.</p>
   <p class="kecil">Di skrin, seret untuk melihat sekeliling dan ketik kristal untuk menembak. Dalam VR box, tatap kristal sekejap untuk menembak, atau tekan butang alat kawalan. Tunduk ke lantai untuk kembali ke hab.</p>
 </div></div>
-<div id="hud"><div class="btns"><button id="bHab" class="ghost">Hab</button><button id="bGrafik" class="ghost">Grafik: Tinggi</button><button id="bVR">Mod VR box</button></div></div>
+<div id="laluanP11" style="display:none;position:fixed;bottom:82px;left:8px;right:8px;z-index:12;text-align:center;color:white;background:#10263de8;padding:8px;border-radius:12px;font:600 14px system-ui"><div id="namaP11"></div><div style="display:flex;justify-content:center;gap:8px;margin-top:5px"><button id="prevP11">◀ Sebelum</button><button id="nextP11">Seterusnya ▶</button></div></div><div id="hud"><div class="btns"><button id="bHab" class="ghost">Hab</button><button id="bGrafik" class="ghost">Grafik: Tinggi</button><button id="bVR">Mod VR box</button></div></div>
 <button id="keluar">Keluar VR</button>
 
 <a-scene enjin light="defaultLightsEnabled:false" vr-mode-ui="enabled:false" loading-screen="dotsColor:#ffb627;backgroundColor:#070b24" renderer="antialias:true;colorManagement:true;maxCanvasWidth:1600;maxCanvasHeight:1600" background="color:#070b24">
@@ -1079,7 +1079,7 @@ function pindah(x,z,yaw){kilat('#000000',.95);rig.object3D.position.set(x,0,z);r
 let suar=[];
 function buangSuar(){suar.forEach(e=>e.parentNode&&e.parentNode.removeChild(e));suar=[]}
 function keHab(){
-  kosong();buangSuar();hud(true);S={mod:'hab'};tukarDunia('hab');pindah(0,0,0);kilat('#000000',0);hab.object3D.visible=true;hab.object3D.position.y=0;kemaskiniHab();
+  kosong();buangSuar();hud(true);S={mod:'hab'};laluanP11();tukarDunia('hab');pindah(0,0,0);kilat('#000000',0);hab.object3D.visible=true;hab.object3D.position.y=0;kemaskiniHab();
   papanQ('Pilih dunia Sains Tahun 4. Tatap atau ketik mana-mana portal.','rgba(76,201,240,.94)');stat('Pusing kepala untuk melihat semua 10 portal');segar();
 }
 function mulaUnit(i){
@@ -1096,20 +1096,21 @@ function mulaUnit(i){
   info('Pusing dan cari tiang cahaya. Setiap stesen ada model 3D dan papan nota.|Bila sedia, tembak kristal emas "Mula kuiz".','#ffffff',6000);segar();
 }
 function hud(on){['papanQ','papanStat'].forEach(i=>$(i).object3D.visible=on)}
-function kemasTeroka(){stat('Stesen dilawati '+S.lawat.size+'/'+aktif.stesen.length)}
+function kemasTeroka(){laluanP11();stat('Stesen dilawati '+S.lawat.size+'/'+aktif.stesen.length)}
+function laluanP11(){const p=$("laluanP11");if(!p)return;const on=S.mod==="teroka"&&!STEREO;p.style.display=on?"block":"none";if(!on)return;const k=S.di;$("namaP11").textContent=k<0?"Mulakan penerokaan":("Stesen "+(k+1)+"/"+aktif.stesen.length+" • "+aktif.stesen[k].n);$("prevP11").disabled=k<=0;$("nextP11").textContent=k===aktif.stesen.length-1?"Mula kuiz ▶":"Seterusnya ▶";}
 function keStesen(k){
   const st=aktif.stesen[k],r=st.r-3.6;S.di=k;hud(false);S.lawat.add(k);bunyi.portal();
   pindah(Math.sin(st.a)*r,-Math.cos(st.a)*r,-st.a);
   suar.forEach((e,j)=>{const lihat=j!==k;e.object3D.visible=lihat;if(S.lawat.has(j))e.components.suar&&e.components.suar.lawat()});
   kemasTeroka();
   if(S.lawat.size===aktif.stesen.length)info('Hebat! Semua stesen sudah dilawati.|Tembak kristal emas "Mula kuiz" di tengah dunia.','#7cffb2',6000);
-  else info('Stesen: '+st.n+'|Papan nota di sebelah kanan. Tiang cahaya membawa anda ke stesen lain.','#ffe08a',3000);
+  else info('Stesen: '+st.n+'|Baca nota di bawah gambar. Gunakan Seterusnya atau tatap tiang cahaya.','#ffe08a',3000);
   segar();
 }
 function mulaKuiz(){
   const i=S.u,u=U[i];buangSuar();kosong();hud(true);pindah(0,0,0);clearTimeout(infoT);$('papanInfo').setAttribute('visible',false);bunyi.portal();
   S={mod:'main',u:i,qs:acak(u.q).slice(0,6),i:0,skor:0,nyawa:3,combo:0,betul:0,kunci:true};
-  papanQ('Kuiz: '+u.n+'|Bersedia...',u.w+'f0');stat(' ');
+  laluanP11();papanQ('Kuiz: '+u.n+'|Bersedia...',u.w+'f0');stat(' ');
   buatSasaran('Kembali ke hab','#8892b0',{jenis:'hab',dwell:1500},0,2.3,.3,0)._skala=.4;
   segar();setTimeout(()=>{if(S.mod==='main'&&S.u===i)soalan()},1800);
 }
@@ -1166,7 +1167,7 @@ const tatap={el:null,t:0};
 let STEREO=false,sensor=false;
 AFRAME.registerComponent('enjin',{tick(t,dt){
   dt=Math.min(dt||16,100);const s=dt/1000,cp=cam.object3D.getWorldPosition(new T.Vector3());
-  if(aktif)aktif.up(t,s);
+  if(aktif)aktif.up(t,s);if(STEREO&&$('laluanP11').style.display!=='none')$('laluanP11').style.display='none';
   sasaran.forEach(e=>{const o=e._o,p=e.object3D.position;
     const lahir=Math.min(1,(performance.now()-e._lahir)/400),sk=(e._skala||1)*(lahir<1?1-Math.pow(1-lahir,3):1);e.object3D.scale.setScalar(Math.max(.01,sk));
     if(o.laju){const dx=cp.x-p.x,dz=cp.z-p.z,d=Math.hypot(dx,dz);if(d>3.6){p.x+=dx/d*o.laju*s;p.z+=dz/d*o.laju*s}}
@@ -1233,11 +1234,12 @@ function keluarVR(){STEREO=false;window.STEREO_ON=false;document.body.className=
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&STEREO)keluarVR()});
 $('bSkrin').onclick=()=>{nada(400,400,.01,'sine');document.body.className='main'};
 $('bMasukVR').onclick=masukVR;$('bVR').onclick=masukVR;$('keluar').onclick=keluarVR;
+$('prevP11').onclick=()=>{if(S.mod==='teroka'&&S.di>0)keStesen(S.di-1)};$('nextP11').onclick=()=>{if(S.mod!=='teroka')return;if(S.di+1<aktif.stesen.length)keStesen(S.di+1);else mulaKuiz()};
 $('bHab').onclick=()=>{bunyi.portal();keHab()};
 $('bGrafik').onclick=()=>{window.KUALITI=window.KUALITI==='tinggi'?'ringan':'tinggi';try{localStorage.setItem('esvr4q',window.KUALITI)}catch(e){}tetapanGrafik();tukarDunia(aktifKey);sasaran.forEach(e=>{const o=e.components.orb;if(o){const w=o.data.warna;e.removeAttribute('orb');e.setAttribute('orb',{warna:w,r:.5})}})};
 window.__ujian={U,tembak,mulaUnit,keHab,keStesen,mulaKuiz,sasaran:()=>sasaran,S:()=>S,suar:()=>suar};
 }
 </script>
-<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Jelajah P10</div>
+<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Laluan P11</div>
 </body>
 </html>
