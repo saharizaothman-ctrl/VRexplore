@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Dunia SK P13</title>
+<title>Ekspedisi Sains VR Tahun 4 — Edisi Grafik Sentuh P14</title>
 <meta name="claude:search" content="Game VR Sains Tahun 4 untuk murid sekolah rendah, merangkumi sepuluh unit dari Kemahiran Saintifik hingga Mesin. Murid memasuki dunia 3D bertema, bergerak ke stesen untuk meneroka model bergerak seperti peparu yang bernafas, insang ikan, fotosintesis dan basikal, membaca papan nota, kemudian menjawab kuiz dengan menembak kristal jawapan. Boleh dimainkan di skrin atau dalam VR box murah menggunakan telefon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -1086,6 +1086,7 @@ function keHab(){tutupSK13();pilihanSK12=null;
   kosong();buangSuar();hud(true);S={mod:'hab'};laluanP11();tukarDunia('hab');pindah(0,0,0);kilat('#000000',0);hab.object3D.visible=true;hab.object3D.position.y=0;kemaskiniHab();
   papanQ('Pilih dunia Sains Tahun 4. Tatap atau ketik mana-mana portal.','rgba(76,201,240,.94)');stat('Pusing kepala untuk melihat semua 10 portal');segar();
 }
+function menuUnit14(){if(STEREO)return;const p=$('menuSK13');p.replaceChildren();p.style.cssText+=';max-height:70vh;overflow:auto';const h=document.createElement('h3');h.textContent='Pilih unit Sains Tahun 4';p.appendChild(h);U.forEach((u,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+u.n;b.style.cssText='display:block;width:100%;margin:6px 0;padding:10px;white-space:normal;pointer-events:auto';b.onclick=()=>{tutupSK13();pilihSK12(i)};p.appendChild(b)});p.style.display='block';}
 function tutupSK13(){$('menuSK13').style.display='none'}
 function pilihSK12(i){const sk=SK12[i];if(!sk||i===0){pilihanSK12=null;return mulaUnit(i)}kosong();buangSuar();hud(true);hab.object3D.visible=false;hab.object3D.position.y=-200;S={mod:'pilihSK',u:i};if(!STEREO){const p=$('menuSK13');p.replaceChildren();const h=document.createElement('h3');h.textContent='Pilih dunia '+U[i].n;p.appendChild(h);sk.forEach((n,k)=>{const b=document.createElement('button');b.textContent=n;b.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;white-space:normal';b.onclick=()=>{pilihanSK12=k;tutupSK13();mulaUnit(i)};p.appendChild(b)});const b=document.createElement('button');b.textContent='Kembali ke hab';b.onclick=keHab;p.appendChild(b);p.style.display='block';return;}papanQ('Pilih dunia SK',U[i].w+'f0');stat('Tatap atau ketik pilihan');sk.forEach((n,k)=>buatSasaran(n,U[i].w,{jenis:'sk12',u:i,sk:k,dwell:1000},arahKamera()+(k-(sk.length-1)/2)*.55,5,2,0));segar();}
 function mulaUnit(i){tutupSK13();
@@ -1239,14 +1240,14 @@ function masukVR(){
 }
 function keluarVR(){STEREO=false;window.STEREO_ON=false;document.body.className='main';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&STEREO)keluarVR()});
-$('bSkrin').onclick=()=>{nada(400,400,.01,'sine');document.body.className='main'};
+$('bSkrin').onclick=()=>{nada(400,400,.01,'sine');document.body.className='main';menuUnit14()};
 $('bMasukVR').onclick=masukVR;$('bVR').onclick=masukVR;$('keluar').onclick=keluarVR;
 $('prevP11').onclick=()=>{if(S.mod==='teroka'&&S.di>0)keStesen(S.di-1)};$('nextP11').onclick=()=>{if(S.mod!=='teroka')return;if(S.di+1<aktif.stesen.length)keStesen(S.di+1);else mulaKuiz()};
-$('bHab').onclick=()=>{bunyi.portal();keHab()};
+$('bHab').onclick=()=>{bunyi.portal();keHab();menuUnit14()};
 $('bGrafik').onclick=()=>{window.KUALITI=window.KUALITI==='tinggi'?'ringan':'tinggi';try{localStorage.setItem('esvr4q',window.KUALITI)}catch(e){}tetapanGrafik();tukarDunia(aktifKey);sasaran.forEach(e=>{const o=e.components.orb;if(o){const w=o.data.warna;e.removeAttribute('orb');e.setAttribute('orb',{warna:w,r:.5})}})};
 window.__ujian={U,tembak,mulaUnit,keHab,keStesen,mulaKuiz,sasaran:()=>sasaran,S:()=>S,suar:()=>suar};
 }
 </script>
-<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Dunia SK P13</div>
+<div style="position:fixed;top:6px;right:8px;z-index:9999;pointer-events:none;color:white;background:#17263cbb;border-radius:8px;padding:3px 8px;font:11px system-ui">Sentuh P14</div>
 </body>
 </html>
